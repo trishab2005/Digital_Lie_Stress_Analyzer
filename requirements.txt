@@ -1,0 +1,11 @@
+flask
+werkzeug
+tensorflow
+opencv-python
+librosa
+scikit-learn
+soundfile
+numpy
+torch
+
+

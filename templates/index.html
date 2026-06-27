@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Lie & Stress Analyzer (CSAM-Net)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-logo">
+                <i class="fa-solid fa-brain-circuit pulse-icon"></i>
+                <div class="logo-text">
+                    <h1>VeriShield AI</h1>
+                    <span class="sub-logo">Digital Lie & Stress Analyzer</span>
+                </div>
+            </div>
+            <div class="header-metadata">
+                <span class="badge badge-purple"><i class="fa-solid fa-microchip"></i> CSAM-Net Fusion</span>
+                <span class="badge badge-cyan"><i class="fa-solid fa-shield-halved"></i> GodMode Active</span>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Layout -->
+        <div class="dashboard-grid">
+            <!-- Left Side: Interactive Interrogation Terminal -->
+            <div class="left-column">
+                <!-- Interview Simulator -->
+                <section class="glass-card terminal-card">
+                    <div class="card-header border-bottom">
+                        <h2><i class="fa-solid fa-terminal"></i> Forensic Verification Terminal</h2>
+                        <div class="terminal-status"><span class="dot flashing-green"></span> SESSION ACTIVE</div>
+                    </div>
+                    
+                    <div class="interrogation-display" id="question-box">
+                        <div class="system-speaker"><i class="fa-solid fa-robot"></i> SYSTEM INQUISITOR:</div>
+                        <div class="question-text" id="interview-question">Click "Begin Interview" to initialize the digital polygraph protocol.</div>
+                    </div>
+
+                    <div class="response-area">
+                        <label for="response-text" class="area-label">
+                            <span><i class="fa-regular fa-keyboard"></i> Verbal Statement Input</span>
+                            <span class="char-count" id="typing-stats">WPM: 0 | Backspaces: 0</span>
+                        </label>
+                        <textarea id="response-text" placeholder="Type your response here... (Keystroke dynamics will be analyzed for stress indicators)" disabled></textarea>
+                    </div>
+
+                    <div class="media-row">
+                        <!-- Webcam Feed -->
+                        <div class="webcam-window">
+                            <video id="webcam" autoplay playsinline muted class="video-preview placeholder-bg"></video>
+                            <div id="camera-overlay" class="media-overlay">
+                                <i class="fa-solid fa-camera"></i>
+                                <p>Camera Off</p>
+                            </div>
+                            <div id="scanning-line" class="scanning-line hidden"></div>
+                            <div class="webcam-stats" id="webcam-stats">rPPG Heart Rate: -- | Blinks: --</div>
+                        </div>
+
+                        <!-- Mic controls -->
+                        <div class="mic-window">
+                            <div class="mic-wave" id="mic-wave">
+                                <span class="bar"></span>
+                                <span class="bar"></span>
+                                <span class="bar"></span>
+                                <span class="bar"></span>
+                                <span class="bar"></span>
+                                <span class="bar"></span>
+                                <span class="bar"></span>
+                            </div>
+                            <div class="mic-info">
+                                <span id="mic-text"><i class="fa-solid fa-microphone-slash"></i> Mic Off</span>
+                                <span id="mic-duration" class="timer">0.0s</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="control-actions">
+                        <button id="btn-camera" class="btn btn-secondary"><i class="fa-solid fa-video"></i> Start Camera</button>
+                        <button id="btn-mic" class="btn btn-secondary" disabled><i class="fa-solid fa-microphone"></i> Start Mic</button>
+                        <button id="btn-next-question" class="btn btn-primary" disabled><i class="fa-solid fa-circle-play"></i> Begin Interview</button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Side: Diagnostics Gauges -->
+            <div class="right-column">
+                <section class="glass-card diagnostics-card">
+                    <div class="card-header border-bottom">
+                        <h2><i class="fa-solid fa-gauge-high"></i> Polygraph Diagnostics</h2>
+                        <span id="diagnostic-time">Awaiting Data</span>
+                    </div>
+
+                    <div class="gauges-flex">
+                        <!-- Stress Gauge -->
+                        <div class="gauge-box">
+                            <span class="gauge-title">FUSED STRESS INDEX</span>
+                            <div class="gauge-ring">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="gauge-bg" cx="50" cy="50" r="40" />
+                                    <circle class="gauge-fill" id="stress-gauge" cx="50" cy="50" r="40" style="stroke-dashoffset: 251.2;" />
+                                </svg>
+                                <div class="gauge-value">
+                                    <span id="stress-percentage" class="text-glow-cyan">0%</span>
+                                    <span id="stress-label">Calm</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Deception Gauge -->
+                        <div class="gauge-box">
+                            <span class="gauge-title">LIE PROBABILITY</span>
+                            <div class="gauge-ring">
+                                <svg viewBox="0 0 100 100">
+                                    <circle class="gauge-bg" cx="50" cy="50" r="40" />
+                                    <circle class="gauge-fill" id="deception-gauge" cx="50" cy="50" r="40" style="stroke-dashoffset: 251.2;" />
+                                </svg>
+                                <div class="gauge-value">
+                                    <span id="deception-percentage" class="text-glow-purple">0%</span>
+                                    <span id="deception-label">Credible</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-details">
+                        <!-- Stress Description -->
+                        <div class="card-metric" id="stress-desc-box">
+                            <i class="fa-solid fa-heart-pulse icon-cyan"></i>
+                            <div>
+                                <h4 id="stress-title">Stress Diagnostic</h4>
+                                <p id="stress-desc">System idle. Record audio, video, and type statements to evaluate user cognitive load.</p>
+                            </div>
+                        </div>
+
+                        <!-- Deception Description -->
+                        <div class="card-metric" id="deception-desc-box">
+                            <i class="fa-solid fa-scale-unbalanced icon-purple"></i>
+                            <div>
+                                <h4 id="deception-title">Semantic-Acoustic Contradiction</h4>
+                                <p id="deception-desc">CSAMNet cross-modal alignment monitors textual sentiment vs vocal features.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Lower Grid: Dynamic Charts, Modality Cards, Admin Tools, Breathing -->
+        <div class="lower-grid">
+            <!-- Timeline Chart Card -->
+            <section class="glass-card chart-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-chart-line"></i> Polygraph Session Log</h2>
+                    <div class="chart-actions">
+                        <button class="btn btn-secondary btn-small" onclick="resetHistory()"><i class="fa-solid fa-trash-can"></i> Clear logs</button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="timelineChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Modality Cues Breakdowns -->
+            <section class="glass-card cues-card">
+                <div class="card-header border-bottom">
+                    <h2><i class="fa-solid fa-circle-nodes"></i> Modality Signals</h2>
+                </div>
+                <div class="cues-grid">
+                    <!-- Face Cues -->
+                    <div class="cue-card-small">
+                        <div class="cue-header">
+                            <span><i class="fa-regular fa-face-laugh-beam"></i> Facial Emotion</span>
+                            <span id="cue-face-val">N/A</span>
+                        </div>
+                        <div class="progress-bar-bg"><div class="progress-bar-fill bg-cyan" id="cue-face-bar" style="width: 0%"></div></div>
+                        <div class="cue-footer">
+                            <span id="cue-face-emotion">Emotion: --</span>
+                            <span id="cue-face-rppg"><i class="fa-solid fa-heart-pulse"></i> -- BPM</span>
+                        </div>
+                    </div>
+
+                    <!-- Voice Cues -->
+                    <div class="cue-card-small">
+                        <div class="cue-header">
+                            <span><i class="fa-solid fa-volume-high"></i> Vocal Energy</span>
+                            <span id="cue-voice-val">N/A</span>
+                        </div>
+                        <div class="progress-bar-bg"><div class="progress-bar-fill bg-purple" id="cue-voice-bar" style="width: 0%"></div></div>
+                        <div class="cue-footer">
+                            <span id="cue-voice-hesitation">Hesitations: --</span>
+                            <span id="cue-voice-pitch">Tone Var: --</span>
+                        </div>
+                    </div>
+
+                    <!-- Typing Dynamics -->
+                    <div class="cue-card-small">
+                        <div class="cue-header">
+                            <span><i class="fa-solid fa-keyboard"></i> Keystroke stress</span>
+                            <span id="cue-typing-val">N/A</span>
+                        </div>
+                        <div class="progress-bar-bg"><div class="progress-bar-fill bg-indigo" id="cue-typing-bar" style="width: 0%"></div></div>
+                        <div class="cue-footer">
+                            <span id="cue-typing-wpm">Speed: -- WPM</span>
+                            <span id="cue-typing-errors">Errors: --</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Grounding Relaxation Guide -->
+            <section class="glass-card breathing-card">
+                <div class="card-header border-bottom">
+                    <h2><i class="fa-solid fa-wind"></i> Grounding Space</h2>
+                </div>
+                <div class="breathing-content">
+                    <div class="breathing-circle-outer">
+                        <div class="breathing-circle" id="breath-circle"></div>
+                        <div class="breathing-instruction" id="breath-instruction">Start Guide</div>
+                    </div>
+                    <button id="btn-breathing" class="btn btn-secondary btn-small w-100">Activate Breathing Guide</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- System Admin Panel / Scientific Reference -->
+        <div class="admin-grid">
+            <section class="glass-card admin-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-gears"></i> Engine Diagnostics & Controls</h2>
+                    <span class="badge badge-purple" id="train-status">Models Standby</span>
+                </div>
+                <div class="admin-panel-content">
+                    <div class="scientific-desc">
+                        <h4>CSAMNet Fusion Core (Cross-Modal Speech-Audio-text Multi-task Network)</h4>
+                        <p>Fuses DeBERTa lexical tokens and HuBERT speech coefficients via Multi-Head Cross-Attention. A conflict-free PCGrad Gradient Surgery optimizer isolates speech variables and textual semantics.</p>
+                    </div>
+                    <div class="admin-actions">
+                        <button class="btn btn-secondary" id="btn-train-models"><i class="fa-solid fa-arrows-rotate"></i> Retrain Engine Models</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

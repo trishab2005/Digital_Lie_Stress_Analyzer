@@ -1,0 +1,860 @@
+/* VeriShield Polygraph CSS - Premium Cybernetic Glassmorphism */
+:root {
+    --bg-dark: #050811;
+    --card-bg: rgba(10, 15, 30, 0.65);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    
+    /* Neon glow colors */
+    --primary-cyan: #06b6d4;
+    --primary-purple: #a855f7;
+    --accent-indigo: #6366f1;
+    
+    /* Diagnostics */
+    --relaxed-color: #10b981;
+    --mild-stress-color: #f59e0b;
+    --high-stress-color: #ef4444;
+    
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+/* Ambient glow backgrounds */
+.glass-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    background: radial-gradient(circle at 50% 50%, #0a0f1d 0%, #03050a 100%);
+}
+
+.glow-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(140px);
+    z-index: -1;
+    opacity: 0.18;
+    pointer-events: none;
+}
+
+.orb-1 {
+    top: -15%;
+    left: -10%;
+    width: 50vw;
+    height: 50vw;
+    background: var(--primary-cyan);
+}
+
+.orb-2 {
+    bottom: -15%;
+    right: -10%;
+    width: 55vw;
+    height: 55vw;
+    background: var(--primary-purple);
+}
+
+.orb-3 {
+    top: 30%;
+    left: 45%;
+    width: 35vw;
+    height: 35vw;
+    background: var(--accent-indigo);
+    opacity: 0.1;
+}
+
+/* Outer layout */
+.app-container {
+    width: 100%;
+    max-width: 1350px;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Header */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.logo-text h1 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    background: linear-gradient(135deg, #ffffff 40%, var(--primary-cyan) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+}
+
+.logo-text .sub-logo {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+}
+
+.pulse-icon {
+    font-size: 2rem;
+    color: var(--primary-cyan);
+    animation: pulseGlow 2.5s infinite ease-in-out;
+}
+
+.header-metadata {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.badge {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-secondary);
+    padding: 0.3rem 0.7rem;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.badge-purple {
+    border-color: rgba(168, 85, 247, 0.3);
+    color: #c084fc;
+    background: rgba(168, 85, 247, 0.08);
+}
+
+.badge-cyan {
+    border-color: rgba(6, 182, 212, 0.3);
+    color: #22d3ee;
+    background: rgba(6, 182, 212, 0.08);
+}
+
+/* Glassmorphism card */
+.glass-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.25rem;
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    box-shadow: 0 10px 30px 0 rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: border-color var(--transition-normal);
+}
+
+.glass-card:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header.border-bottom {
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.card-header h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.card-header h2 i {
+    color: var(--primary-cyan);
+}
+
+/* Dashboard Grids */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1.5rem;
+}
+
+@media (max-width: 950px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.left-column, .right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Interrogation displays */
+.terminal-card {
+    min-height: 480px;
+}
+
+.terminal-status {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-secondary);
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.flashing-green {
+    background-color: var(--relaxed-color);
+    box-shadow: 0 0 8px var(--relaxed-color);
+    animation: flash 1.5s infinite alternate;
+}
+
+.interrogation-display {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+    padding: 1rem;
+    min-height: 90px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.system-speaker {
+    font-family: 'Share Tech Mono', monospace;
+    font-weight: 600;
+    color: var(--primary-purple);
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+}
+
+.question-text {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1.05rem;
+    color: #e2e8f0;
+    line-height: 1.4;
+}
+
+.response-area {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.area-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+textarea {
+    width: 100%;
+    height: 100px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-primary);
+    padding: 0.75rem;
+    resize: none;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    transition: all var(--transition-fast);
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--primary-cyan);
+    box-shadow: 0 0 10px rgba(6, 182, 212, 0.15);
+    background: rgba(0, 0, 0, 0.4);
+}
+
+textarea:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Media captures */
+.media-row {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 1rem;
+}
+
+.webcam-window {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    aspect-ratio: 1.6;
+    background: #020408;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.video-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.placeholder-bg {
+    background: radial-gradient(circle, #0c1224 0%, #03050a 100%);
+}
+
+.media-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+    background: rgba(2, 4, 8, 0.8);
+    transition: opacity var(--transition-normal);
+}
+
+.media-overlay i {
+    font-size: 2.2rem;
+}
+
+.media-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.scanning-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--primary-cyan), transparent);
+    box-shadow: 0 0 10px var(--primary-cyan);
+    animation: scanAnimation 2.5s infinite ease-in-out;
+}
+
+.scanning-line.hidden {
+    display: none;
+}
+
+.webcam-stats {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 0.3rem 0.5rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--primary-cyan);
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Mic Window */
+.mic-window {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem;
+}
+
+.mic-wave {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 35px;
+}
+
+.mic-wave .bar {
+    width: 4px;
+    height: 6px;
+    background-color: var(--text-secondary);
+    border-radius: 10px;
+}
+
+.mic-wave.active .bar {
+    background-color: var(--primary-purple);
+    animation: wave 0.8s ease-in-out infinite alternate;
+}
+
+.mic-wave.active .bar:nth-child(1) { animation-delay: 0.1s; }
+.mic-wave.active .bar:nth-child(2) { animation-delay: 0.3s; }
+.mic-wave.active .bar:nth-child(3) { animation-delay: 0.2s; }
+.mic-wave.active .bar:nth-child(4) { animation-delay: 0.4s; }
+.mic-wave.active .bar:nth-child(5) { animation-delay: 0.1s; }
+.mic-wave.active .bar:nth-child(6) { animation-delay: 0.3s; }
+.mic-wave.active .bar:nth-child(7) { animation-delay: 0.2s; }
+
+.mic-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    font-size: 0.8rem;
+}
+
+#mic-text {
+    color: var(--text-secondary);
+}
+
+.timer {
+    font-family: 'Share Tech Mono', monospace;
+    font-weight: bold;
+    color: var(--primary-purple);
+}
+
+/* Buttons */
+.control-actions {
+    display: flex;
+    gap: 0.8rem;
+}
+
+.btn {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    transition: all var(--transition-fast);
+}
+
+.btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-cyan) 0%, var(--accent-indigo) 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(6, 182, 212, 0.25);
+}
+
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-1.5px);
+    box-shadow: 0 6px 18px rgba(6, 182, 212, 0.4);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.btn-small {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.75rem;
+    border-radius: 6px;
+}
+
+.w-100 {
+    width: 100%;
+}
+
+/* Polygraph diagnostics card */
+.diagnostics-card {
+    min-height: 480px;
+}
+
+#diagnostic-time {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.gauges-flex {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 0;
+}
+
+.gauge-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.gauge-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.gauge-container {
+    width: 130px;
+    height: 130px;
+}
+
+.gauge-ring {
+    position: relative;
+    width: 125px;
+    height: 125px;
+}
+
+.gauge-ring svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.gauge-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.04);
+    stroke-width: 8;
+}
+
+.gauge-fill {
+    fill: none;
+    stroke: var(--primary-cyan);
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 251.2;
+    transition: stroke-dashoffset 0.8s ease-in-out, stroke 0.5s ease;
+}
+
+.gauge-value {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.gauge-value span:first-child {
+    font-size: 1.6rem;
+    font-weight: 700;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+.gauge-value span:last-child {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: -2px;
+}
+
+.text-glow-cyan {
+    text-shadow: 0 0 8px rgba(6, 182, 212, 0.5);
+}
+
+.text-glow-purple {
+    text-shadow: 0 0 8px rgba(168, 85, 247, 0.5);
+}
+
+.result-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 0.4rem;
+}
+
+.card-metric {
+    background: rgba(0, 0, 0, 0.15);
+    border: 1px solid var(--border-color);
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+}
+
+.card-metric i {
+    font-size: 1.2rem;
+    margin-top: 0.1rem;
+}
+
+.card-metric h4 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.15rem;
+}
+
+.card-metric p {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+.icon-cyan { color: var(--primary-cyan); }
+.icon-purple { color: var(--primary-purple); }
+
+/* Lower layout blocks */
+.lower-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 0.8fr;
+    gap: 1.5rem;
+}
+
+@media (max-width: 1000px) {
+    .lower-grid {
+        grid-template-columns: 1.2fr 1fr;
+    }
+    .breathing-card {
+        grid-column: span 2;
+    }
+}
+@media (max-width: 700px) {
+    .lower-grid {
+        grid-template-columns: 1fr;
+    }
+    .breathing-card {
+        grid-column: span 1;
+    }
+}
+
+.chart-container {
+    position: relative;
+    height: 180px;
+    width: 100%;
+}
+
+/* Modality Cue Cards */
+.cues-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.cue-card-small {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    background: rgba(0, 0, 0, 0.1);
+    padding: 0.6rem 0.8rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.cue-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.cue-header i {
+    margin-right: 0.3rem;
+}
+
+.progress-bar-bg {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    border-radius: 20px;
+    width: 0%;
+    transition: width 0.5s ease;
+}
+
+.bg-cyan { background: var(--primary-cyan); }
+.bg-purple { background: var(--primary-purple); }
+.bg-indigo { background: var(--accent-indigo); }
+
+.cue-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+}
+
+/* Interactive Breathing Circle */
+.breathing-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    height: 100%;
+    padding: 0.5rem 0;
+}
+
+.breathing-circle-outer {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.breathing-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--primary-cyan) 0%, rgba(6, 182, 212, 0.35) 100%);
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+    transition: transform 4s ease-in-out, background 0.5s ease;
+}
+
+.breathing-circle.inhale {
+    transform: scale(1.6);
+    background: radial-gradient(circle, var(--primary-cyan) 0%, rgba(6, 182, 212, 0.55) 100%);
+    box-shadow: 0 0 25px rgba(6, 182, 212, 0.6);
+}
+
+.breathing-circle.hold {
+    transform: scale(1.6);
+    box-shadow: 0 0 25px var(--primary-purple);
+    background: radial-gradient(circle, var(--primary-purple) 0%, rgba(168, 85, 247, 0.55) 100%);
+    transition: transform 0.1s linear, box-shadow 0.5s ease;
+}
+
+.breathing-circle.exhale {
+    transform: scale(1.0);
+    background: radial-gradient(circle, var(--primary-cyan) 0%, rgba(6, 182, 212, 0.35) 100%);
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+}
+
+.breathing-instruction {
+    position: absolute;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #ffffff;
+    pointer-events: none;
+    text-align: center;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+    width: 70px;
+}
+
+/* Admin panel */
+.admin-grid {
+    margin-top: 0.5rem;
+}
+
+.admin-card {
+    padding: 1.2rem;
+}
+
+.admin-panel-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+}
+
+@media (max-width: 700px) {
+    .admin-panel-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    .admin-actions {
+        width: 100%;
+    }
+}
+
+.scientific-desc h4 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+    color: var(--text-primary);
+}
+
+.scientific-desc p {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+.admin-actions button {
+    white-space: nowrap;
+    padding: 0.6rem 1.2rem;
+}
+
+/* Animations */
+@keyframes pulseGlow {
+    0%, 100% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.04);
+        text-shadow: 0 0 8px rgba(6, 182, 212, 0.4);
+    }
+}
+
+@keyframes scanAnimation {
+    0% { top: 0%; }
+    50% { top: calc(100% - 3px); }
+    100% { top: 0%; }
+}
+
+@keyframes wave {
+    from { height: 6px; }
+    to { height: 35px; }
+}
+
+@keyframes flash {
+    from { opacity: 0.3; }
+    to { opacity: 1.0; }
+}
