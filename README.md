@@ -61,6 +61,47 @@ VeriShield-Polygraph/
 ```
 
 ---
+## 🏗️ System Architecture
+
+```text
+                              Raw Audio Input
+                                     │
+          ┌──────────────────────────┴──────────────────────────┐
+          ▼                                                     ▼
+
+   Acoustic Branch                                       Linguistic Branch
+  (HuBERT Embeddings)                                   (Real-Time ASR)
+          │                                                     │
+          ▼                                                     ▼
+
+  Prosodic Tracking                                  DeBERTa Classifier
+(F0 • Jitter • Shimmer)                        (Pronouns • Stalling)
+          │                                                     │
+          └──────────────────────────┬───────────────────────────┘
+                                     ▼
+
+                    Cross-Modal Cross-Attention
+               (Acoustic Features ↔ Linguistic Tokens)
+                                     │
+                                     ▼
+
+                Gradient Surgery Optimization (PCGrad)
+                  (Resolves Inter-Task Gradient Conflicts)
+                                     │
+                                     ▼
+
+                 Contrastive Misalignment Loss
+                      │
+                      └────────► Contradiction Index
+                                     │
+                                     ▼
+
+                     Final Deception Probability
+```
+## 📸 UI Sceenshots 
+<img width="969" height="478" alt="Screenshot 2026-06-28 at 1 24 03 PM" src="https://github.com/user-attachments/assets/d20ab00c-191d-42cf-bd40-ce81d12bef5a" />
+<img width="966" height="520" alt="Screenshot 2026-06-28 at 1 24 26 PM" src="https://github.com/user-attachments/assets/a32442fc-762d-496a-9129-87d74c1d262f" />
+
 
 ## ⚙️ Installation & Execution
 
@@ -117,4 +158,4 @@ Where:
 ---
 
 ## 👩‍💻 License
-Academic and research usage. Built by Antigravity Team.
+Academic and research usage. Built by Trisha Basak.
